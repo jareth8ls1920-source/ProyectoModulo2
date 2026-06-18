@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Splash screen PERSONALIZADO para Android.
+  - Fondo de color de marca (morado) en lugar del degradado por defecto.
+  - Logo centrado sobre el color de marca.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="fill">
+    <!-- Capa 1: fondo de color sólido de marca -->
+    <item android:drawable="@color/splash_background" />
+
+    <!-- Capa 2: logo centrado -->
+    <item>
+        <bitmap android:gravity="center" android:src="@drawable/logo" />
+    </item>
+</layer-list>

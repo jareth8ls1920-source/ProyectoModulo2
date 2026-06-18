@@ -1,0 +1,93 @@
+<ActionBar title="🛍️ Explorador de Productos" class="action-bar"></ActionBar>
+
+<GridLayout rows="auto, auto, *" class="page">
+
+  <!-- ======== Fila 0: formulario de búsqueda (two-way binding) ======== -->
+  <StackLayout row="0" class="search-box">
+    <FlexboxLayout flexDirection="row" alignItems="center">
+      <TextField
+        class="search-input"
+        flexGrow="1"
+        hint="Buscar por nombre o categoría..."
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="onSearchChange()"
+        #term="ngModel"
+        appSearchTerm="3"
+        [ngModelOptions]="{ standalone: true }">
+      </TextField>
+
+      <!-- Ícono con ANIMACIÓN (rotate) y acción de refresco manual -->
+      <Label
+        text="⟳"
+        class="refresh-icon"
+        (tap)="manualRefresh($event)">
+      </Label>
+
+      <Label
+        text="✕"
+        class="clear-icon"
+        (tap)="clearSearch()">
+      </Label>
+    </FlexboxLayout>
+
+    <!-- Mensajes del VALIDADOR PERSONALIZADO (directiva appSearchTerm) -->
+    @if (term.invalid && (term.dirty || term.touched)) {
+      <StackLayout class="errors">
+        @if (term.errors?.['minLengthTerm']) {
+          <Label class="error" text="• El término debe tener al menos 3 caracteres."></Label>
+        }
+        @if (term.errors?.['invalidChars']) {
+          <Label class="error" text="• No se permiten símbolos especiales."></Label>
+        }
+      </StackLayout>
+    }
+  </StackLayout>
+
+  <!-- ======== Fila 1: contador de favoritos ======== -->
+  <Label
+    row="1"
+    class="subtitle"
+    [text]="'❤️ Favoritos: ' + favoritesCount() + '   ·   Desliza hacia abajo para actualizar'">
+  </Label>
+
+  <!-- ======== Fila 2: listado con PULL TO REFRESH + ListView ======== -->
+  <PullToRefresh row="2" (refresh)="onPullRefresh($event)">
+    <ListView [items]="items" (itemTap)="onItemTap($event)" class="list" separatorColor="#ECECEC">
+      <ng-template let-product="item">
+
+        <!-- Plantilla anidada con FlexboxLayout -->
+        <FlexboxLayout flexDirection="row" alignItems="center" class="card">
+
+          <!-- Avatar con GESTO double tap + animación al marcar favorito -->
+          <Label
+            [text]="product.emoji"
+            class="avatar"
+            [style.backgroundColor]="product.color"
+            (doubleTap)="onAvatarDoubleTap($event, product)">
+          </Label>
+
+          <!-- Columna de información (FlexboxLayout anidado) -->
+          <FlexboxLayout flexDirection="column" flexGrow="1" class="info">
+            <Label [text]="product.name" class="name" textWrap="true"></Label>
+
+            <FlexboxLayout flexDirection="row" alignItems="center" flexWrap="wrap">
+              <Label [text]="'$' + product.price" class="price"></Label>
+              <Label [text]="product.category" class="badge"></Label>
+              <Label [text]="'★ ' + product.rating" class="rating"></Label>
+            </FlexboxLayout>
+          </FlexboxLayout>
+
+          <!-- Indicador de favorito -->
+          @if (product.favorite) {
+            <Label text="❤️" class="fav-flag"></Label>
+          }
+
+          <!-- Botón que abre el diálogo "action" para cambiar categoría -->
+          <Button text="🏷️" class="tag-btn" (tap)="changeCategory(product)"></Button>
+
+        </FlexboxLayout>
+      </ng-template>
+    </ListView>
+  </PullToRefresh>
+
+</GridLayout>

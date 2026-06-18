@@ -1,0 +1,44 @@
+<ActionBar class="action-bar">
+  <NavigationButton text="Volver" android.systemIcon="ic_menu_back" (tap)="goBack()"></NavigationButton>
+  <Label text="Detalle del producto" class="ab-title"></Label>
+</ActionBar>
+
+@if (product(); as p) {
+  <ScrollView class="page">
+    <StackLayout class="content">
+
+      <!-- Tarjeta con gesto LONG PRESS + animación de opacidad -->
+      <StackLayout class="hero" [style.backgroundColor]="p.color"
+                   (longPress)="onCardLongPress($event)">
+        <Label [text]="p.emoji" class="hero-emoji"></Label>
+        @if (p.favorite) {
+          <Label text="❤️ Favorito" class="hero-fav"></Label>
+        }
+      </StackLayout>
+
+      <Label [text]="p.name" class="title" textWrap="true"></Label>
+      <Label [text]="'$' + p.price" class="price"></Label>
+
+      <FlexboxLayout flexDirection="row" class="meta" flexWrap="wrap">
+        <Label [text]="p.category" class="badge"></Label>
+        <Label [text]="'★ ' + p.rating" class="rating"></Label>
+        <Label [text]="'Stock: ' + p.stock" class="stock"></Label>
+      </FlexboxLayout>
+
+      <Label text="Descripción" class="section"></Label>
+      <Label [text]="p.description" class="description" textWrap="true"></Label>
+
+      <Button text="🏷️  Cambiar categoría" class="btn-primary" (tap)="changeCategory()"></Button>
+      <Button text="⬅  Volver al listado" class="btn-secondary" (tap)="goBack()"></Button>
+
+      <Label text="💡 Mantén presionada la imagen para marcar como favorito."
+             class="hint" textWrap="true"></Label>
+
+    </StackLayout>
+  </ScrollView>
+} @else {
+  <StackLayout class="page">
+    <Label text="Producto no encontrado." class="not-found"></Label>
+    <Button text="Volver" class="btn-secondary" (tap)="goBack()"></Button>
+  </StackLayout>
+}

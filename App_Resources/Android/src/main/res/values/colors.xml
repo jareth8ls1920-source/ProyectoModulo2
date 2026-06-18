@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<resources>
+    <!-- Color de marca del proyecto (morado) usado en ActionBar y status bar -->
+    <color name="ns_primary">#6C5CE7</color>
+
+    <!-- Versión oscura del color primario (status bar) -->
+    <color name="ns_primaryDark">#4B3FB8</color>
+
+    <!-- Color de acento (controles) -->
+    <color name="ns_accent">#00B894</color>
+
+    <!-- Fondo personalizado del splash screen -->
+    <color name="splash_background">#6C5CE7</color>
+</resources>
